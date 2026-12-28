@@ -3,9 +3,7 @@
 import sys
 from pathlib import Path
 
-import numpy as np
-
-from . import river, sources
+from . import overview, river, sources, towns
 from .grid import CELL, Grid
 from .pack import INSIDE, RIVER, SEEN, WET, pack
 from .places import PLACES, Place
@@ -16,8 +14,9 @@ OUT = Path(__file__).parents[3] / "apps/web/public/data"
 def build(place: Place) -> bytes:
     area = sources.district(place)
     grid = Grid.around(area.bounds)
-    ground, share = sources.terrain(grid, place)
-    ground = np.where(np.isnan(ground), np.nanmedian(ground), ground)
+    ground, low, share = sources.terrain(grid, place)
+    people = sources.people(grid)
+    ground = towns.without_buildings(ground, low, people)
     line = grid.draw([sources.course(place)], touched=True)
     stream = river.find(share, line, CELL)
     normal = river.level(ground, stream, line, CELL)
@@ -37,11 +36,12 @@ def build(place: Place) -> bytes:
         "outline": [grid.cell(x, y) for x, y in ring.coords],
         "centre": [round(area.centroid.x, 3), round(area.centroid.y, 3)],
     }
-    return pack(about, ground, normal, sources.people(grid), marks)
+    return pack(about, ground, normal, people, marks)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    overview.write(OUT)
     wanted = set(sys.argv[1:])
     for place in PLACES:
         if not wanted or place.id in wanted:
