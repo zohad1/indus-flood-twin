@@ -2,7 +2,7 @@
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
-    "includes": ["**", "!**/*.md", "!.github", "!package-lock.json"]
+    "includes": ["**", "!**/*.md", "!.github", "!package-lock.json", "!apps/web/public/data"]
   },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "javascript": { "formatter": { "quoteStyle": "single" } },
