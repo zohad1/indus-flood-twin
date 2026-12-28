@@ -3,13 +3,17 @@
  * what satellites saw. The site shows the best result of each, good or bad.
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
+import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import {
   coarsen,
   createFlow,
+  type Harm,
   harm,
   parents,
   readTwin,
   riverFlood,
+  type Score,
   score,
   unpack,
 } from './src/index.ts';
@@ -17,46 +21,49 @@ import {
 const DATA = new URL('../../apps/web/public/data/', import.meta.url);
 const HEIGHTS = [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6];
 const HOURS = 48;
+const WET = 0.15;
 const round = (value: number) => Math.round(value * 100) / 100;
 
-const index = [];
-for (const file of readdirSync(DATA).filter((name) => name.endsWith('.twin'))) {
-  const data = new Uint8Array(readFileSync(new URL(file, DATA)));
-  const twin = readTwin(await unpack(data.buffer));
+async function check(file: string) {
+  const twin = readTwin(await unpack(new Uint8Array(readFileSync(new URL(file, DATA))).buffer));
   const real = riverFlood(twin);
   const land = coarsen(twin.land);
   const parent = parents(twin.land);
-  const started = performance.now();
-  const results = HEIGHTS.map((rise) => {
+  const results: ({ rise: number } & Score & Harm)[] = HEIGHTS.map((rise) => {
     const flow = createFlow(land);
     flow.raise(rise);
     flow.run(HOURS);
-    const isWet = (cell: number) => (flow.deepest[parent[cell] as number] as number) >= 0.15;
+    const isWet = (cell: number) => (flow.deepest[parent[cell] as number] as number) >= WET;
     return { rise, ...score(twin, isWet, real), ...harm(twin, isWet) };
   });
-  const best = results.reduce((a, b) => (b.match > a.match ? b : a));
+  const { rise, match, found, right } = results.reduce((a, b) => (b.match > a.match ? b : a));
   const { id, name, river, flood, centre } = twin.about;
-  index.push({
-    id,
-    name,
-    river,
-    flood,
-    centre,
-    check: {
-      rise: best.rise,
-      match: round(best.match),
-      found: round(best.found),
-      right: round(best.right),
-    },
-  });
-  const seconds = (performance.now() - started) / 1000 / HEIGHTS.length;
-  console.log(
-    id.padEnd(10),
-    `${twin.land.width}x${twin.land.height}`.padEnd(8),
-    `${seconds.toFixed(1)} s`,
-    results.map(({ rise, match }) => `${rise}:${match.toFixed(2)}`).join(' '),
-    `| best ${best.rise} m: found ${best.found.toFixed(2)} right ${best.right.toFixed(2)}`,
-  );
+  const best = { rise, match: round(match), found: round(found), right: round(right) };
+  const all = results.map((result) => `${result.rise}:${result.match.toFixed(2)}`).join(' ');
+  console.log(id.padEnd(10), all, '| best', JSON.stringify(best));
+  return { id, name, river, flood, centre, check: best };
 }
-index.sort((a, b) => b.centre[1] - a.centre[1]);
-writeFileSync(new URL('index.json', DATA), `${JSON.stringify(index, null, 2)}\n`);
+
+type Checked = Awaited<ReturnType<typeof check>>;
+
+if (isMainThread) {
+  const files = readdirSync(DATA).filter((name) => name.endsWith('.twin'));
+  const index: Checked[] = [];
+  const next = async (): Promise<void> => {
+    const file = files.shift();
+    if (!file) return;
+    index.push(
+      await new Promise((resolve, reject) => {
+        const worker = new Worker(new URL(import.meta.url), { workerData: file });
+        worker.once('message', resolve);
+        worker.once('error', reject);
+      }),
+    );
+    return next();
+  };
+  await Promise.all(Array.from({ length: Math.max(availableParallelism() - 2, 1) }, next));
+  index.sort((a, b) => b.centre[1] - a.centre[1]);
+  writeFileSync(new URL('index.json', DATA), `${JSON.stringify(index, null, 2)}\n`);
+} else {
+  parentPort?.postMessage(await check(workerData));
+}
