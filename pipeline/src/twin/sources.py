@@ -76,7 +76,7 @@ def course(place: Place):
     return rivers[rivers.name == place.river].geometry.union_all()
 
 
-def tiles(grid: Grid, layer: str) -> np.ndarray:
+def tiles(grid: Grid, layer: str, method=Resampling.average) -> np.ndarray:
     """Elevation ("DEM") or kinds of water ("WBM") from the 30 m Copernicus model."""
     west, south, east, north = grid.bounds
     out = np.full(grid.shape, np.nan, "float32")
@@ -103,18 +103,24 @@ def tiles(grid: Grid, layer: str) -> np.ndarray:
             values, transform = retry(read)
             if layer == "WBM":
                 values = values == 3  # Rivers. 1 is the sea, 2 is a lake.
-            part = grid.fit(values, transform)
+            part = grid.fit(values, transform, method)
             out = np.where(np.isnan(part), out, part)
     return out
 
 
-def terrain(grid: Grid, place: Place) -> tuple[np.ndarray, np.ndarray]:
-    """Elevation in metres, and the share of each cell that is river."""
+def terrain(grid: Grid, place: Place) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Elevation in metres, its lowest quarter, and the share of each cell that is river."""
     path = CACHE / f"{place.id}.npz"
     if not path.exists():
-        np.savez_compressed(path, ground=tiles(grid, "DEM"), river=tiles(grid, "WBM"))
+        np.savez_compressed(
+            path,
+            ground=tiles(grid, "DEM"),
+            low=tiles(grid, "DEM", Resampling.q1),
+            river=tiles(grid, "WBM"),
+        )
     data = np.load(path)
-    return data["ground"], np.nan_to_num(data["river"])
+    ground, low = (np.where(np.isnan(a), np.nanmedian(a), a) for a in (data["ground"], data["low"]))
+    return ground, low, np.nan_to_num(data["river"])
 
 
 def satellite(grid: Grid, place: Place) -> tuple[np.ndarray, np.ndarray]:

@@ -15,10 +15,10 @@
       33.927
     ],
     "check": {
-      "rise": 6,
-      "match": 0.61,
-      "found": 0.69,
-      "right": 0.84
+      "rise": 5,
+      "match": 0.59,
+      "found": 0.68,
+      "right": 0.82
     }
   },
   {
@@ -38,9 +38,9 @@
     ],
     "check": {
       "rise": 3,
-      "match": 0.46,
-      "found": 0.7,
-      "right": 0.58
+      "match": 0.43,
+      "found": 0.74,
+      "right": 0.5
     }
   },
   {
@@ -61,8 +61,8 @@
     "check": {
       "rise": 3,
       "match": 0.42,
-      "found": 0.77,
-      "right": 0.48
+      "found": 0.78,
+      "right": 0.47
     }
   },
   {
@@ -82,9 +82,9 @@
     ],
     "check": {
       "rise": 2,
-      "match": 0.43,
+      "match": 0.42,
       "found": 0.7,
-      "right": 0.53
+      "right": 0.5
     }
   },
   {
@@ -105,8 +105,8 @@
     "check": {
       "rise": 2.5,
       "match": 0.18,
-      "found": 0.32,
-      "right": 0.3
+      "found": 0.31,
+      "right": 0.29
     }
   },
   {
@@ -126,9 +126,9 @@
     ],
     "check": {
       "rise": 2.5,
-      "match": 0.34,
+      "match": 0.31,
       "found": 0.64,
-      "right": 0.43
+      "right": 0.38
     }
   },
   {
@@ -148,9 +148,9 @@
     ],
     "check": {
       "rise": 3,
-      "match": 0.41,
+      "match": 0.4,
       "found": 0.91,
-      "right": 0.43
+      "right": 0.42
     }
   },
   {
@@ -170,9 +170,9 @@
     ],
     "check": {
       "rise": 4,
-      "match": 0.37,
+      "match": 0.31,
       "found": 0.55,
-      "right": 0.53
+      "right": 0.42
     }
   },
   {
@@ -192,9 +192,9 @@
     ],
     "check": {
       "rise": 6,
-      "match": 0.76,
-      "found": 0.89,
-      "right": 0.84
+      "match": 0.6,
+      "found": 0.71,
+      "right": 0.79
     }
   },
   {
@@ -215,8 +215,8 @@
     "check": {
       "rise": 5,
       "match": 0.45,
-      "found": 0.95,
-      "right": 0.46
+      "found": 0.96,
+      "right": 0.45
     }
   }
 ]

@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from shapely import box
 
-from twin import river
+from twin import river, towns
 from twin.grid import CELL, METRES_PER_DEGREE, Grid
 from twin.pack import INSIDE, RIVER, SEEN, WET, pack, unpack
 from twin.places import PLACES
@@ -96,3 +96,19 @@ def test_every_place_has_a_name_in_both_languages():
     for place in PLACES:
         assert place.id == place.district.lower()
         assert any("\u0600" < letter < "\u06ff" for letter in place.urdu + place.river_urdu)
+
+
+def test_towns_are_cut_down_to_their_streets_but_hills_are_not():
+    rows, columns = np.indices((120, 120))
+    plain = 100 + columns * 0.02
+    ground = plain.copy()
+    ground[40:60, 40:60] += np.random.default_rng(1).choice([0, 5], (20, 20), p=[0.3, 0.7])
+    hill = 30 * np.exp(-((rows - 90) ** 2 + (columns - 90) ** 2) / 300)
+    people = np.zeros((120, 120))
+    people[36:64, 36:64] = 200
+    people[70:110, 70:110] = 200
+    street = towns.without_buildings(ground + hill, ground + hill, people)
+    assert np.abs(street - plain - hill)[42:58, 42:58].max() < 0.7
+    assert street[90, 90] > 120
+    empty = towns.without_buildings(ground + hill, ground, np.zeros((120, 120)))
+    assert (empty == ground + hill).all()
