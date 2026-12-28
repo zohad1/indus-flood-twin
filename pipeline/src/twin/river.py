@@ -5,17 +5,20 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 NEAR = 9000  # metres: how far the river may be from its rough line
-SMALLEST = 7  # cells: smaller waters are ponds
+SMALLEST = 0.15  # of all water near the line: smaller waters are ponds and pieces of canals
 
 
 def find(share: np.ndarray, line: np.ndarray, cell: float) -> np.ndarray:
     """River cells near the rough line. This leaves out canals and ponds."""
     distance = ndimage.distance_transform_edt(~line) * cell
     water = (share > 0.3) & (distance < NEAR)
-    names, _ = ndimage.label(water, np.ones((3, 3)))
+    # Narrow parts of the river can be missing, so gaps of a few cells are bridged.
+    joined = ndimage.binary_dilation(water, np.ones((3, 3)), iterations=3)
+    names, _ = ndimage.label(joined, np.ones((3, 3)))
+    names = np.where(water, names, 0)
     sizes = np.bincount(names.ravel())
     sizes[0] = 0
-    return (sizes >= SMALLEST)[names]
+    return (sizes >= SMALLEST * sizes.sum())[names]
 
 
 def level(ground: np.ndarray, river: np.ndarray, line: np.ndarray, cell: float) -> np.ndarray:
