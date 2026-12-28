@@ -1,0 +1,48 @@
+.district {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 104px minmax(0, 1fr) 390px;
+  gap: 0 30px;
+  width: 100%;
+  padding: 0 clamp(16px, 3vw, 40px) 20px;
+}
+
+/* The gauge and the model stay in view while the report scrolls. */
+.district > :not(:last-child) {
+  position: sticky;
+  top: 12px;
+  height: calc(100dvh - 150px);
+}
+
+.wait {
+  flex: 1;
+  padding: 20vh 20px;
+  text-align: center;
+}
+
+.wait button {
+  min-height: 46px;
+  padding: 0 24px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--cobalt);
+  border: 0;
+  border-radius: 8px;
+}
+
+@media (max-width: 960px) {
+  .district {
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 0 12px;
+  }
+
+  .district > :not(:last-child) {
+    position: relative;
+    top: 0;
+    height: max(48dvh, 360px);
+  }
+
+  .district > :last-child {
+    grid-column: 1 / -1;
+  }
+}
