@@ -71,7 +71,7 @@ test('draws an embankment that helps some and harms others', async ({ page }) =>
 });
 
 test('a ring keeps a town dry, without a mouse', async ({ page }) => {
-  await flood(page, 'multan', 5);
+  await flood(page, 'hafizabad', 3);
   const wet = page
     .getByRole('listitem')
     .filter({ hasText: /The water came after/ })
