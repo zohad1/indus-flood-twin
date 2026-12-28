@@ -1,0 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px clamp(16px, 3vw, 40px);
+}
+
+.name {
+  font-weight: 750;
+  color: var(--cobalt);
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+}
+
+.header button {
+  min-width: 90px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--cobalt);
+  background: none;
+  border: 2px solid var(--cobalt);
+  border-radius: 8px;
+}
+
+.header button:hover {
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+.wait {
+  flex: 1;
+  padding: 20vh 20px;
+  text-align: center;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 40px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px clamp(16px, 3vw, 40px);
+  margin-top: auto;
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+.footer p {
+  margin: 0;
+  font-weight: 600;
+}

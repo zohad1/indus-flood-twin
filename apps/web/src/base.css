@@ -1,0 +1,62 @@
+:root {
+  /* Blue pottery of Multan: white glaze, cobalt, turquoise, and the clay below. */
+  --glaze: #f1f6f5;
+  --white: #fff;
+  --cobalt: #17338f;
+  --turquoise: #1a93a3;
+  --clay: #b4552f;
+  --ink: #161d3a;
+  --soft: #4d5776;
+  --line: #c3d3da;
+
+  --paint: "Big Shoulders Stencil Variable", "Noto Nastaliq Urdu Variable", sans-serif;
+  --body: "Sofia Sans Variable", "Noto Nastaliq Urdu Variable", sans-serif;
+
+  color: var(--ink);
+  background: var(--glaze);
+  font: 18px / 1.45 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nastaliq falls below and rises above its line. */
+:root:lang(ur) {
+  font-size: 16px;
+  line-height: 2.1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: must beat every component style */
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: end of override */
+  }
+}

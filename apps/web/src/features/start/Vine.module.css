@@ -1,0 +1,63 @@
+.vine {
+  display: block;
+  align-self: center;
+  width: 100%;
+  max-height: calc(100dvh - 130px);
+}
+
+.stem {
+  fill: none;
+  stroke: var(--turquoise);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.stem[data-main="true"] {
+  stroke-width: 11;
+}
+
+.leaf {
+  fill: var(--turquoise);
+}
+
+.river:nth-of-type(odd) .leaf {
+  fill: #4fb6c0;
+}
+
+.place {
+  text-decoration: none;
+}
+
+.ground {
+  fill: var(--glaze);
+}
+
+.petal {
+  fill: var(--cobalt);
+}
+
+.heart {
+  fill: var(--clay);
+}
+
+.place text {
+  font-family: var(--body);
+  font-size: 27px;
+  font-weight: 750;
+  fill: var(--cobalt);
+  stroke: var(--glaze);
+  stroke-width: 8;
+  paint-order: stroke;
+}
+
+.place:hover .petal {
+  fill: var(--clay);
+}
+
+.place:hover .heart {
+  fill: var(--cobalt);
+}
+
+.place:hover text {
+  fill: var(--clay);
+}

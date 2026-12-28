@@ -1,0 +1,146 @@
+.report {
+  padding-bottom: 20px;
+}
+
+.back {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 650;
+}
+
+.report h1 {
+  margin: 4px 0 0;
+  font-family: var(--paint);
+  font-size: 66px;
+  font-weight: 800;
+  line-height: 0.95;
+  color: var(--cobalt);
+}
+
+:lang(ur) .report h1 {
+  font-size: 46px;
+  line-height: 1.9;
+}
+
+.river {
+  margin: 4px 0 18px;
+  font-size: 1.15em;
+}
+
+.report h2 {
+  padding-top: 18px;
+  margin: 26px 0 8px;
+  font-size: 1.15em;
+  line-height: 1.3;
+  border-top: 2px solid var(--line);
+}
+
+:lang(ur) .report h2 {
+  line-height: 2;
+}
+
+.report p {
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+.time {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.time input {
+  width: 100%;
+  height: 44px;
+  accent-color: var(--cobalt);
+}
+
+.time output {
+  min-width: 3.2em;
+  font-weight: 750;
+  text-align: end;
+}
+
+.report button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--cobalt);
+  background: var(--white);
+  border: 2px solid var(--cobalt);
+  border-radius: 8px;
+}
+
+.report button:hover {
+  color: var(--white);
+  background: var(--cobalt);
+}
+
+.report .harm {
+  font-size: 1.28em;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+:lang(ur) .report .harm {
+  font-size: 1.15em;
+  line-height: 2.1;
+}
+
+.report .effect {
+  padding: 12px 16px;
+  font-weight: 650;
+  color: var(--white);
+  background: #8f3f1f;
+  border-radius: 8px;
+}
+
+.report .spot {
+  padding: 12px 16px;
+  color: var(--white);
+  background: var(--ink);
+  border-radius: 8px;
+}
+
+.towns {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.towns li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.towns strong {
+  display: block;
+}
+
+.towns button {
+  flex: none;
+  padding: 0 12px;
+  font-size: 0.89em;
+}
+
+.real {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.real input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--cobalt);
+}
