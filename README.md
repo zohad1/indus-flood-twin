@@ -2,6 +2,8 @@
 
 **Raise a river of Pakistan and watch where the water goes.** Then build an embankment, and see who gets the water instead. Ten real districts, simulated live in your browser. In English and Urdu.
 
+**[Open indus-flood-twin.vercel.app](https://indus-flood-twin.vercel.app)**
+
 [![CI](https://github.com/zohad1/indus-flood-twin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/indus-flood-twin/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-17338f)](LICENSE)
 
